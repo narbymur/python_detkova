@@ -9,8 +9,8 @@ final_price = price * 0.85
 
 print(f'Итоговая цена: {final_price:.2f}')
 
-print(type(price))
-print(type(final_price))
+print('Тип данных: ', type(price))
+print('Тип данных: ', type(final_price))
 
 # Задача 2. Сколько получит продавец
 price = 3200
@@ -38,7 +38,39 @@ total_boxes = -(-total_quantity_goods // goods)
 print('Итоговое количество коробок:', total_boxes)
 
 # Задача 4. Разбор артикула
+sku = 'WB-2026-0457-XL'
+
+print(sku[:2], sku[3:7], sku[8:12], sku[-2:], sep=' | ')
+
+print(len(sku)) #находим длину, чтобы узнать сколько индексов есть и осуществлять поиск по фиксированным индексам
+
+size_1 = sku.find('')
+print(size_1)
+
+i = sku.rfind('-')
+print(i)
 
 # Задача 5. Домен покупателя
+mail = 'Ivanov.Petr@Mail.RU.'
+
+print(mail.lower())
+print('@' in mail)
+print(mail[:6], mail[7:11])
+print('@Mail.RU' in mail)
 
 # Задача 6. Калькулятор маржинальности
+cost_price = int(input(f'Себестоимость товара: '))
+print(f'{cost_price:.2f}')
+
+selling_price = int(input('Цена продажи: '))
+print(f'{selling_price:.2f}')
+
+commission_percentage = int(input('Процент комиссии: '))
+print(f'{commission_percentage:.2f}')
+
+commission = selling_price * commission_percentage / 100
+income = selling_price - cost_price - commission
+profit = income / cost_price * 100
+
+print('Прибыль с единицы: ', income)
+print('Маржинальность: ', profit, '%')
