@@ -63,25 +63,26 @@ if price <= 0:
     is_publish = False
 if remainder <= 0:
     is_publish = False
-if moderation == 'да':
+if not moderation:
     is_publish = False
 
 print(is_publish)
 
-if not is_publish:
-    print("Что мешает: ")
-if not is_publish and not photo:
-    print('Нет фотографии')
-if not is_publish and not description:
-    print('Нет описания')
-if not is_publish and price <= 0:
-    print('Нет цены')
-if not is_publish and remainder <= 0:
-    print('Нет остатка')
-if not is_publish and not moderation:
-    print('Карточка заблокирована')
 if is_publish:
     print('Карточка опубликована!')
+
+if not is_publish:
+    print("Что мешает: ")
+    if not photo:
+        print('Нет фотографии')
+    if not description:
+        print('Нет описания')
+    if price <= 0:
+        print('Нет цены')
+    if remainder <= 0:
+        print('Нет остатка')
+    if not moderation:
+        print('Карточка заблокирована')
 ##
 # Задача 5. Скидка
 
