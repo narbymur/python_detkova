@@ -82,6 +82,6 @@ if not is_publish and not moderation:
     print('Карточка заблокирована')
 if is_publish:
     print('Карточка опубликована!')
-
+##
 # Задача 5. Скидка
 
