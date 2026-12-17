@@ -1,6 +1,4 @@
 # Задача 1. Бесплатная доставка
-from homework_wb.homework_1 import price
-
 order_total = int(input('Сумма заказа: '))
 
 if order_total > 5000:
@@ -29,22 +27,61 @@ print(f'Ваш уровень - {level}, скидка к комиссии - {dis
 # Задача 3. Комиссия по категории
 category = str(input('Категория: '))
 price = float(input('Цена товара, ₽: '))
+normalization_category = category.strip().lower()
 
-if category in 'электроника':
+if normalization_category in 'электроника':
+    rate = 15
     commission = price * 0.85
-elif category in 'одежда':
+elif normalization_category in 'одежда':
+    rate = 20
     commission = price * 0.8
-elif category in 'книги':
+elif normalization_category in 'книги':
+    rate = 8
     commission = price * 0.92
 else:
+    rate = 12
     commission = price * 0.88
 
-print(f'Итоговая цена с комиссией: ' f'{commission:.2f}')
-
-
-
+print(f'Ваша категория: {normalization_category}')
+print(f'Ставка комиссии: {rate} %')
+print(f'Итоговая цена с комиссией: {commission:.2f} ₽')
 
 # Задача 4. Допуск карточки к публикации
+photo = input('Есть фотография? (да/нет): ') == 'да'
+description = input('Есть описание? (да/нет): ') == 'да'
+price = float(input('Цена, ₽: '))
+remainder = int(input('Остаток, шт: '))
+moderation = input('Заблокирована модерацией? (да/нет): ') == 'нет'
+
+is_publish = True
+
+if not photo:
+    is_publish = False
+if not description:
+    is_publish = False
+if price <= 0:
+    is_publish = False
+if remainder <= 0:
+    is_publish = False
+if moderation == 'да':
+    is_publish = False
+
+print(is_publish)
+
+if not is_publish:
+    print("Что мешает: ")
+if not is_publish and not photo:
+    print('Нет фотографии')
+if not is_publish and not description:
+    print('Нет описания')
+if not is_publish and price <= 0:
+    print('Нет цены')
+if not is_publish and remainder <= 0:
+    print('Нет остатка')
+if not is_publish and not moderation:
+    print('Карточка заблокирована')
+if is_publish:
+    print('Карточка опубликована!')
 
 # Задача 5. Скидка
 
