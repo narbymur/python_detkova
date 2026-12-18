@@ -1,20 +1,26 @@
-print('Первый блок')
-print()
-print('Второй блок')
+# Задача 5. Скидка
+quantity = int(input('Количество товаров: '))
+price = float(input('Цена за штуку, ₽: '))
+regular_client = input('Постоянный клиент? (да/нет): ') == 'да'
 
-name = 'Anna'
-age = 25
+discount_quantity = 0
+discount_regular_client = 0
+discount_sum = 0
+discount_final = 0
 
-print(f'Привет, меня зовут {name}, мне {age}')
+total_sum = price * quantity
+print(f'Базовая сумма без скидок: {total_sum}', '|', end=' ')
 
-print('Меня зовут {}, мне {} лет'.format(name, age))
+if regular_client:
+    discount_regular_client = 5
+    discount_sum += discount_regular_client
 
-width = float(input('Введите ширину: '))
-height = float(input('Введите высоту: '))
+if 5 <= quantity < 10:
+    discount_quantity += 7
+elif quantity >= 10:
+    discount_quantity += 15
 
-area = width * height
+discount_sum = discount_quantity + discount_regular_client
+discount_final = min(discount_sum, 15)
 
-print(f'Площадь прямоугольника = {area}')
-print(f'Площадь прямоугольника = {area:.2f}')
-
-result = price * 0.83 * 0.985
+print(f'Скидка постоянного клиента: {discount_regular_client} %', f'Скидка за количество: {discount_quantity} %', f'Сумма всех скидок: {discount_sum} %', f'Фактически применный процент: {discount_final} %' , sep=' | ')
