@@ -110,3 +110,4 @@ discount_sum = discount_quantity + discount_regular_client
 discount_final = min(discount_sum, 15)
 
 print(f'Скидка постоянного клиента: {discount_regular_client} %', f'Скидка за количество: {discount_quantity} %', f'Сумма всех скидок: {discount_sum} %', f'Фактически применный процент: {discount_final} %' , sep=' | ')
+##
