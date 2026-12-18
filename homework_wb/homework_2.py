@@ -57,13 +57,13 @@ is_publish = True
 
 if not photo:
     is_publish = False
-if not description:
+elif not description:
     is_publish = False
-if price <= 0:
+elif price <= 0:
     is_publish = False
-if remainder <= 0:
+elif remainder <= 0:
     is_publish = False
-if not moderation:
+elif not moderation:
     is_publish = False
 
 print(is_publish)
