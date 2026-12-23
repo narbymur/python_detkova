@@ -57,13 +57,13 @@ is_publish = True
 
 if not photo:
     is_publish = False
-if not description:
+elif not description:
     is_publish = False
-if price <= 0:
+elif price <= 0:
     is_publish = False
-if remainder <= 0:
+elif remainder <= 0:
     is_publish = False
-if not moderation:
+elif not moderation:
     is_publish = False
 
 print(is_publish)
@@ -110,3 +110,4 @@ discount_sum = discount_quantity + discount_regular_client
 discount_final = min(discount_sum, 15)
 
 print(f'Скидка постоянного клиента: {discount_regular_client} %', f'Скидка за количество: {discount_quantity} %', f'Сумма всех скидок: {discount_sum} %', f'Фактически применный процент: {discount_final} %' , sep=' | ')
+##
